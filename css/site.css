@@ -1,0 +1,513 @@
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+:root {
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --content-max-width: 1100px;
+
+  --sidebar-bg: #0d6efd;
+  --sidebar-text: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   GLOBAL PAGE BASE
+   ========================================================= */
+
+/* Keep scrollbar stable */
+html {
+  overflow-y: scroll;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+/* =========================================================
+   SIDEBAR (IMPROVED)
+   ========================================================= */
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: white;
+  /* Changed to white */
+  color: #333;
+  /* Dark text */
+  z-index: 1045;
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.05);
+  transform: translateX(0);
+  transition: transform .22s ease, width .22s ease, box-shadow .22s ease;
+  overflow-y: auto;
+  border-right: 1px solid #f0f0f0;
+}
+
+.app-sidebar.collapsed {
+  transform: translateX(calc(-1 * var(--sidebar-width)));
+  box-shadow: none;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.25rem 1.5rem;
+  /* Increased padding */
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 10px;
+}
+
+.sidebar-brand {
+  font-weight: 700;
+  color: #0d6efd;
+  /* Primary Color */
+  text-decoration: none;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-nav {
+  padding: .5rem 1rem;
+}
+
+/* Section Titles */
+.sidebar-section-title {
+  font-size: .75rem;
+  font-weight: 700;
+  color: #adb5bd;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1rem .75rem .5rem;
+  margin-top: 5px;
+}
+
+/* Nav Link Styles */
+.sidebar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .75rem 1rem;
+  border-radius: 12px;
+  /* Softer corners */
+  color: #555;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin-bottom: 4px;
+}
+
+.sidebar-nav .nav-link i {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link:focus,
+.sidebar-nav .nav-link.active {
+  background: #f0f7ff;
+  /* Light blue mostly */
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.sidebar-nav .nav-link.text-danger:hover {
+  background: #fff0f0;
+  color: #dc3545 !important;
+}
+
+.sidebar-badge {
+  margin-left: auto;
+  font-size: .75rem;
+  background-color: #dc3545 !important;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   ========================================================= */
+.app-content {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+  padding: 1.25rem;
+  transition: margin-left .22s ease, width .22s ease;
+}
+
+/* Sidebar collapsed (desktop) */
+body.sidebar-collapsed .app-content {
+  margin-left: var(--sidebar-collapsed);
+  width: calc(100% - var(--sidebar-collapsed));
+}
+
+/* =========================================================
+   PAGE INNER (CENTERED CONTENT)
+   ========================================================= */
+/* Default pages: centered */
+body:not(.wide-page) .page-inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* =========================================================
+   PAGE INNER – CONSISTENT SCALE
+   ========================================================= */
+.page-inner {
+  max-width: 1400px;
+  /* same visual scale for both pages */
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+.app-topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.sidebar-toggle-btn {
+  background: transparent;
+  border: none;
+  padding: .25rem .5rem;
+}
+
+/* =========================================================
+   NOTIFICATION BELL
+   ========================================================= */
+.notification-icon {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  z-index: 4000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.notification-icon .badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 10px;
+  padding: 4px 6px;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   POPUPS & TOASTS
+   ========================================================= */
+.popup {
+  position: fixed;
+  right: 18px;
+  top: 72px;
+  width: 340px;
+  max-width: calc(100vw - 36px);
+  max-height: 60vh;
+  padding: 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+  z-index: 4000;
+
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .22s ease;
+}
+
+.popup.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* =========================================================
+   TABLE SAFETY (TRANSFER HISTORY)
+   ========================================================= */
+.page-inner table {
+  width: 100%;
+  table-layout: auto;
+}
+
+.page-inner table th,
+.page-inner table td {
+  white-space: nowrap;
+}
+
+.page-inner table th:nth-child(2),
+.page-inner table td:nth-child(2) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.page-inner .table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Category column width */
+.page-inner table th:nth-child(2),
+.page-inner table td:nth-child(2) {
+  min-width: 140px;
+  text-align: center;
+}
+
+/* =========================================================
+   MOBILE / RESPONSIVE
+   ========================================================= */
+@media (max-width: 991px) {
+  .app-sidebar {
+    transform: translateX(calc(-1 * var(--sidebar-width)));
+  }
+
+  body.sidebar-open .app-sidebar {
+    transform: translateX(0);
+  }
+
+  .app-content {
+    margin-left: 0;
+    width: 100%;
+    padding: .9rem;
+  }
+
+  .notification-icon {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .popup {
+    right: 12px;
+    top: 60px;
+    width: calc(100vw - 24px);
+    max-height: 65vh;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* =========================
+   TOP BAR FIX
+   ========================= */
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.app-topbar h5 {
+  white-space: nowrap;
+  margin: 0;
+}
+
+.topbar-user {
+  font-size: .9rem;
+  color: #6c757d;
+  margin-right: 60px;
+  /* keeps it visually under the bell */
+}
+
+
+/* =========================
+   FINAL TABLE SCROLL FIX
+   ========================= */
+
+/* Enable horizontal scroll ONLY inside table */
+body.wide-page .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Force table wider than viewport */
+body.wide-page table {
+  min-width: 1600px;
+  table-layout: auto;
+}
+
+/* Prevent vertical text */
+body.wide-page th,
+body.wide-page td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* =========================
+   FINAL TABLE SCROLL (WORKING)
+   ========================= */
+
+body.wide-page .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.wide-page table {
+  min-width: 1600px;
+  /* forces horizontal scroll */
+  table-layout: auto;
+}
+
+body.wide-page th,
+body.wide-page td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 1400px;
+  /* forces scroll, not scale */
+  table-layout: auto;
+}
+
+.table-responsive th,
+.table-responsive td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* =========================================================
+   ADMIN CRYPTO AUDIT – HORIZONTAL SCROLL (FINAL)
+   ========================================================= */
+
+body.wide-page .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.wide-page .table-responsive table {
+  min-width: 1600px;
+  /* forces horizontal scroll */
+  table-layout: auto;
+}
+
+body.wide-page th,
+body.wide-page td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Long filename handling */
+body.wide-page td.filename-cell {
+  max-width: 520px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   TRANSFER HISTORY TABLE — FINAL, CORRECT
+   ========================================================= */
+
+/* Isolate horizontal scroll to table only */
+.transfer-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Table layout */
+.transfer-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Cells */
+.transfer-table th,
+.transfer-table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Filename handling */
+.transfer-table td.filename-cell {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status & date columns (fixed, small) */
+.transfer-table td.status-cell {
+  width: 130px;
+  text-align: center;
+}
+
+.transfer-table td.date-cell {
+  width: 190px;
+  text-align: center;
+}
+
+/* Actions & Links shrink to content (NO GAPS) */
+.transfer-table td.action-cell,
+.transfer-table td.links-cell {
+  width: auto;
+  white-space: nowrap;
+}
+
+/* Action buttons layout */
+.action-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Prevent form from stretching */
+.action-group form {
+  display: inline-flex;
+  margin: 0;
+}
+
+/* Secure link UI */
+.secure-link-box {
+  margin-top: 0.5rem;
+}
